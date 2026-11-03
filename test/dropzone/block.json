@@ -1,0 +1,14 @@
+{
+    "acf_block_version": 3,
+	"name": "acf-dropzone-test",
+	"title": "Dropzone",
+	"description": "testing Dropzone",
+    "category": "common",
+    "icon": "media-default",
+	"keywords": ["drag","drop"],
+    "acf": {
+        "mode": "edit",
+        "renderTemplate": "./block.php"
+    },
+    "align": "none"
+}

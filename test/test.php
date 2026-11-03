@@ -9,8 +9,6 @@ class PluginTest {
 	public function __construct() {
 		add_filter( 'acf/settings/load_json', [ $this, 'load_json' ] );
 
-		add_filter( 'acf/settings/save_json', [ $this, 'save_json' ] );
-
 		//
 		add_action( 'acf/init', [ $this, 'register_blocks' ] );
 		add_action( 'acf/init', [ $this, 'register_options_page' ] );
@@ -57,26 +55,7 @@ class PluginTest {
 		if ( ! function_exists('acf_register_block') ) {
 			return;
 		}
-
-		// register a testimonial block
-		acf_register_block(array(
-			'name'				=> 'acf-dropzone-test',
-			'title'				=> __('Dropzone Test'),
-			'description'		=> __('Testing ACF-Dropzone'),
-			'render_callback'	=> function ( $block, $content, $is_preview, $post_id ) {
-				printf('<div class="align%s">',$block['align']);
-				echo '<h3>Testing ACF Dropzone</h3>';
-				echo '</div>';
-				?><hr /><?php
-			},
-			'category'			=> 'embed',
-			'icon'				=> 'location-alt',
-			'mode'				=> 'preview', // auto|preview|edit
-			'align'				=> 'full',
-			'keywords'			=> array( 'map' ),
-		));
-
-
+		register_block_type( __DIR__ . '/dropzone' );
 	}
 
 	/**
@@ -85,16 +64,6 @@ class PluginTest {
 	public function load_json( $paths ) {
 		$paths[] = dirname(__FILE__).'/acf-json';
 		return $paths;
-	}
-
-	/**
-	 *	@filter 'acf/settings/save_json'
-	 */
-	public function save_json( $path ) {
-		if ( ! is_null( $this->current_json_save_path ) ) {
-			return $this->current_json_save_path;
-		}
-		return $path;
 	}
 
 	/**
