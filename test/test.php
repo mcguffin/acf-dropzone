@@ -10,25 +10,11 @@ class PluginTest {
 		add_filter( 'acf/settings/load_json', [ $this, 'load_json' ] );
 
 		//
-		add_action( 'acf/init', [ $this, 'register_blocks' ] );
+		add_action( 'init', [ $this, 'register_blocks' ], 5 );
 		add_action( 'acf/init', [ $this, 'register_options_page' ] );
 		//
 		add_action( 'template_redirect', 'acf_form_head' );
-		// add_filter( 'the_content', function( $content ) {
-		//
-		// 	ob_start();
-		// 	acf_form([
-		// 		'id' => 'acf-form',
-		// 		'new_post' => false,
-		// 		'field_groups' => [ 'group_acf_dropzone_some' ],
-		// 		'uploader' => 'wp',
-		// 	]);
-		// 	return $content . ob_get_clean();
-		// });
-
 	}
-
-
 
 	/**
 	 *	@filter 'acf/init'
@@ -51,10 +37,6 @@ class PluginTest {
 	 *	@action 'acf/init'
 	 */
 	public function register_blocks() {
-
-		if ( ! function_exists('acf_register_block') ) {
-			return;
-		}
 		register_block_type( __DIR__ . '/dropzone' );
 	}
 
@@ -79,7 +61,6 @@ class PluginTest {
 			return;
 		}
 		$this->current_json_save_path = dirname(__FILE__).'/acf-json';
-
 	}
 }
 

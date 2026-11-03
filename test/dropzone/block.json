@@ -1,12 +1,14 @@
 {
-    "acf_block_version": 3,
+    "api_version": 3,
+	"version": 3,
 	"name": "acf-dropzone-test",
 	"title": "Dropzone",
-	"description": "testing Dropzone",
+	"description": "Testing ACF Dropzone",
     "category": "common",
     "icon": "media-default",
 	"keywords": ["drag","drop"],
     "acf": {
+		"blockVersion": 3,
         "mode": "edit",
         "renderTemplate": "./block.php"
     },

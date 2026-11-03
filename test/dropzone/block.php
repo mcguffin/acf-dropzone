@@ -2,6 +2,24 @@
 
 $print_img = function($img) {
 	printf('<div style="max-width:300px;"><img style="max-width:100%%;height:auto;" src="%s"></div>',$img['url']);
+};
+
+if ( have_rows('layout_field') ) {
+	?><h2>Layouts</h2><?php
+
+	$layouts = [
+		'file_layout'    => 'file_in_layout',
+		'nondrop_file'   => 'non_drop_file_in_layout',
+		'image_layout'   => 'layout_image',
+		'gallery_layout' => 'layout_gallery',
+	];
+
+	while ( have_rows('layout_field') ) {
+		the_row();
+		$field = $layouts[get_row_layout()];
+		?><h3><?php echo get_row_layout(); ?></h3><?php
+		$print_img(get_sub_field($field));
+	}
 }
 
 ?><h2>Repeated Image</h2><?php
@@ -24,4 +42,6 @@ $print_img(get_field('small_image'));
 
 ?><h2>Gallery</h2><?php
 
-array_map($print_img,get_field('gallery'));
+if ( $gal = get_field('gallery') ) {
+	array_map($print_img,$gal);
+}

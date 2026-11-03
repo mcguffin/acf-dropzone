@@ -136,7 +136,7 @@
             "min_size": "0.1",
             "max_width": 400,
             "max_height": 400,
-            "max_size": 1,
+			"max_size": 100,
             "mime_types": "jpg,gif",
             "dropzone": 1
         },
@@ -212,7 +212,7 @@
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": "",
-	"active": false,
+	"active": true,
     "description": "",
     "show_in_rest": 0,
     "modified": 1663860900
